@@ -1,0 +1,43 @@
+.hero {
+  min-height: 380px;
+  background: linear-gradient(120deg, #c0002b, #70001b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background: white;
+  color: #c0002b;
+  padding: 13px 25px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.benefits {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 45px 8%;
+  text-align: center;
+  flex-wrap: wrap;
+  background: #2a0f18;
+  color: white;
+}
+
+.benefits div {
+  min-width: 180px;
+}

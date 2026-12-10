@@ -1,0 +1,28 @@
+<header class="navbar">
+
+  <a routerLink="/" class="logo">
+    Shadow
+  </a>
+
+  <nav>
+
+    <a routerLink="/"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      Inicio
+    </a>
+
+    <a routerLink="/productos"
+       routerLinkActive="active">
+      Productos
+    </a>
+
+    <a routerLink="/carrito"
+       routerLinkActive="active">
+      Carrito
+      ({{ cartService.itemCount() }})
+    </a>
+
+  </nav>
+
+</header>

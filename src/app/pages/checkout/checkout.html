@@ -1,0 +1,112 @@
+<section class="checkout-container">
+
+  @if (orderCompleted) {
+
+    <div class="success">
+
+      <h1>¡Compra realizada!</h1>
+
+      <p>
+        Tu pedido de prueba ha sido registrado correctamente.
+      </p>
+
+      <a routerLink="/">
+        Regresar al inicio
+      </a>
+
+    </div>
+
+  } @else if (cartService.items().length === 0) {
+
+    <div class="success">
+
+      <h2>No tienes productos para comprar.</h2>
+
+      <a routerLink="/productos">
+        Ir al catálogo
+      </a>
+
+    </div>
+
+  } @else {
+
+    <h1>Finalizar compra</h1>
+
+    <form
+      #checkoutForm="ngForm"
+      (ngSubmit)="placeOrder()">
+
+      <label>Nombre completo</label>
+
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="customer.name"
+        required
+      >
+
+      <label>Correo electrónico</label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="customer.email"
+        required
+        email
+      >
+
+      <label>Dirección</label>
+
+      <input
+        type="text"
+        name="address"
+        [(ngModel)]="customer.address"
+        required
+      >
+
+      <label>Ciudad</label>
+
+      <input
+        type="text"
+        name="city"
+        [(ngModel)]="customer.city"
+        required
+      >
+
+      <label>Código postal</label>
+
+      <input
+        type="text"
+        name="postalCode"
+        [(ngModel)]="customer.postalCode"
+        required
+      >
+
+      <div class="order-summary">
+
+        <h2>Resumen del pedido</h2>
+
+        <p>
+          Artículos: {{ cartService.itemCount() }}
+        </p>
+
+        <h3>
+          Total:
+          {{ cartService.total() | currency:'MXN':'symbol':'1.2-2':'es-MX' }}
+        </h3>
+
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="checkoutForm.invalid">
+
+        Confirmar compra
+
+      </button>
+
+    </form>
+
+  }
+
+</section>

@@ -1,0 +1,94 @@
+<section class="cart-container">
+
+  <h1>Mi carrito</h1>
+
+  @if (cartService.items().length === 0) {
+
+    <div class="empty-cart">
+
+      <h2>Tu carrito está vacío</h2>
+
+      <p>Agrega algunos productos para comenzar.</p>
+
+      <a routerLink="/productos">
+        Ver productos
+      </a>
+
+    </div>
+
+  } @else {
+
+    <div class="cart-content">
+
+      <div class="cart-products">
+
+        @for (item of cartService.items(); track item.product.id) {
+
+          <div class="cart-item">
+
+            <img
+              [src]="item.product.image"
+              [alt]="item.product.name"
+            >
+
+            <div class="item-info">
+
+              <h3>{{ item.product.name }}</h3>
+
+              <p>
+                {{ item.product.price | currency }}
+              </p>
+                
+              <div class="quantity">
+
+                <button
+                  (click)="decrease(item.product.id, item.quantity)">
+                  -
+                </button>
+
+                <span>{{ item.quantity }}</span>
+
+                <button
+                  (click)="increase(item.product.id, item.quantity)"
+                  [disabled]="item.quantity >= item.product.stock">
+                  +
+                </button>
+
+              </div>
+
+              <button
+                class="remove"
+                (click)="remove(item.product.id)">
+                Eliminar
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="cart-summary">
+
+        <h2>Resumen de compra</h2>
+
+        <p>
+          Productos:
+          {{ cartService.itemCount() }}
+        </p>
+
+        <h3>Total: {{ cartService.total() | currency }}</h3>
+
+        <a routerLink="/checkout" class="checkout-btn">
+          Continuar compra
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>

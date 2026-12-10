@@ -1,0 +1,34 @@
+<div class="product-card">
+
+  <img
+    [src]="product.image"
+    [alt]="product.name"
+  >
+
+  <div class="product-info">
+
+    <h3>{{ product.name }}</h3>
+
+    <p>{{ product.description }}</p>
+
+    <span class="category">
+      {{ product.category }}
+    </span>
+
+    <h2 class="price">
+      ${{ product.price }} MXN
+    </h2>
+
+    <p>Disponibles: {{ product.stock }}</p>
+
+    <button
+      (click)="addProduct()"
+      [disabled]="product.stock <= 0">
+
+      Agregar al carrito
+
+    </button>
+
+  </div>
+
+</div>
